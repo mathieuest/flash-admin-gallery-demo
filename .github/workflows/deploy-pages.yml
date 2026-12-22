@@ -1,0 +1,67 @@
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Vérifier le build statique
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f .nojekyll
+          test -d assets
+          if [ -d src ] || [ -f package.json ]; then
+            echo "::error::Le dépôt démo ne doit contenir que le build statique."
+            exit 1
+          fi
+          if [ -n "$(find . -path ./.git -prune -o -name '*.map' -print -quit)" ]; then
+            echo "::error::Des source maps sont présentes dans le site publié."
+            exit 1
+          fi
+
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Préparer le site statique
+        run: |
+          set -euo pipefail
+          mkdir site
+          shopt -s dotglob nullglob
+          for item in *; do
+            case "$item" in
+              .git|.github|site) continue ;;
+            esac
+            cp -R "$item" site/
+          done
+          test -f site/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
