@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e3a5f"/>
+      <stop offset="0.55" stop-color="#f08c6e"/>
+      <stop offset="1" stop-color="#ffd9a0"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fb7c9"/>
+      <stop offset="1" stop-color="#16324a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="820" cy="330" r="70" fill="#fff3cf" opacity="0.95"/>
+  <path d="M0 430 L170 250 L300 370 L450 180 L620 400 L760 300 L900 420 L1040 280 L1200 440 L1200 500 L0 500 Z" fill="#4b607c"/>
+  <path d="M450 180 L520 260 L480 280 L560 340 L620 400 Z" fill="#dfe9f2" opacity="0.85"/>
+  <path d="M1040 280 L1090 340 L1050 350 L1120 410 L1200 440 L1200 500 L1000 500 Z" fill="#dfe9f2" opacity="0.6"/>
+  <path d="M0 470 L140 380 L260 460 L380 410 L520 480 L700 430 L850 490 L1000 440 L1200 500 L1200 520 L0 520 Z" fill="#2f4258"/>
+  <rect y="500" width="1200" height="300" fill="url(#lake)"/>
+  <g opacity="0.35" fill="#ffd9a0">
+    <ellipse cx="820" cy="560" rx="60" ry="10"/>
+    <ellipse cx="820" cy="610" rx="90" ry="8"/>
+    <ellipse cx="820" cy="670" rx="130" ry="7"/>
+  </g>
+  <g fill="#132a1f">
+    <path d="M70 800 L100 640 L130 800 Z"/>
+    <path d="M120 800 L145 680 L170 800 Z"/>
+    <path d="M1060 800 L1090 630 L1120 800 Z"/>
+    <path d="M1115 800 L1140 690 L1165 800 Z"/>
+    <path d="M0 800 L20 690 L45 800 Z"/>
+  </g>
+  <rect y="780" width="1200" height="20" fill="#0e1c14"/>
+</svg>
